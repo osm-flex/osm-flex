@@ -12,15 +12,15 @@ extraction functions
 """
 
 import logging
-import geopandas as gpd
-from osgeo import ogr, gdal
-import pandas as pd
 from pathlib import Path
+
+import geopandas as gpd
+import pandas as pd
 import shapely
+from osgeo import gdal, ogr
 from tqdm import tqdm
 
 from osm_flex.config import DICT_CIS_OSM, OSM_CONFIG_FILE
-
 
 LOGGER = logging.getLogger(__name__)
 DATA_DIR = '' #TODO: dito, where & how to define

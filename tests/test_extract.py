@@ -12,11 +12,12 @@ test extraction functions
 """
 
 import unittest
+from pathlib import Path
+
 import geopandas as gpd
 import numpy as np
-import shapely as sh
-from osm_flex.extract import extract, extract_cis, _query_builder
-from pathlib import Path
+
+from osm_flex.extract import _query_builder, extract, extract_cis
 
 PATH_TEST_DATA = Path(__file__).parent / 'data'
 OSM_FILE = PATH_TEST_DATA / 'test.osm.pbf'

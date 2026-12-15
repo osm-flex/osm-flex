@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 init file
 """
 
-from pathlib import Path
-from .config import OSM_DIR, OSM_DATA_DIR, POLY_DIR, EXTRACT_DIR
 import logging
+from pathlib import Path
+
+from .config import EXTRACT_DIR, OSM_DATA_DIR, OSM_DIR, POLY_DIR
 
 # Default to no logging
 logging.getLogger("osm_flex").addHandler(logging.NullHandler())

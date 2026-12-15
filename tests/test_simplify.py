@@ -12,12 +12,18 @@ test simplification functions
 """
 
 import unittest
+from pathlib import Path
+
 import geopandas as gpd
 import shapely as sh
-from osm_flex.simplify import (remove_small_polygons, remove_contained_points,
-                               remove_contained_polys, remove_exact_duplicates)
 from pandas.testing import assert_frame_equal
-from pathlib import Path
+
+from osm_flex.simplify import (
+    remove_contained_points,
+    remove_contained_polys,
+    remove_exact_duplicates,
+    remove_small_polygons,
+)
 
 PATH_TEST_DATA = Path(__file__).parent / 'data'
 OSM_FILE = PATH_TEST_DATA / 'test.osm.pbf'
