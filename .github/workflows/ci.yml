@@ -32,7 +32,7 @@ jobs:
         continue-on-error: true
         # default set of ruff rules with GitHub Annotations
         run: |
-          uvx ruff --format=github --target-version=py310 .
+          uvx ruff check --output-format=github --target-version=py310 .
       - name: Test with pytest
         run: |
           uv run -- pytest
