@@ -26,7 +26,7 @@ jobs:
       -
         name: Install dependencies
         run: |
-          uv sync --upgrade --extra test
+          uv sync --upgrade --extra tests
       -
         name: Lint with ruff
         continue-on-error: true
