@@ -12,13 +12,15 @@ clipping functions
 """
 
 import logging
-import numpy as np
 import pathlib
-import shapely
 import subprocess
+
+import numpy as np
+import shapely
 from cartopy.io import shapereader
 
-from osm_flex.config import POLY_DIR, OSMCONVERT_PATH
+from osm_flex.config import OSMCONVERT_PATH, POLY_DIR
+
 LOGGER = logging.getLogger(__name__)
 
 
@@ -137,8 +139,7 @@ def _shapely2poly(geom_list, filename):
             polygon = np.array(polygon.exterior.coords)
             file.write(str(i) + "\n")
             i += 1
-            for ring in polygon:
-                file.write("    " + str(ring[0]) + "     " + str(ring[1]) +"\n")
+            file.writelines("    " + str(ring[0]) + "     " + str(ring[1]) +"\n" for ring in polygon)
 
             # close the ring of one subpolygon if done
             file.write("END" +"\n")
@@ -169,7 +170,7 @@ def _build_osmconvert_cmd(shape, osmpbf_clip_from, osmpbf_output):
     """
 
     if isinstance(shape, (pathlib.Path, str)):
-        return [str(OSMCONVERT_PATH), str(osmpbf_clip_from), f'-B={str(shape)}',
+        return [str(OSMCONVERT_PATH), str(osmpbf_clip_from), f'-B={shape!s}',
                 f'-o={osmpbf_output}'
                 ] #'--complete-ways', '--complete-multipolygons' # add option
     if isinstance(shape[0], (float, int)):
@@ -198,7 +199,7 @@ def _osmconvert_clip(shape, osmpbf_clip_from, osmpbf_output,
                 This will take a while''')
 
     return subprocess.run(cmd, stdout=subprocess.PIPE,
-                          universal_newlines=True)
+                          text=True)
 
 
 def _build_osmosis_cmd(shape, osmpbf_clip_from, osmpbf_output):
@@ -273,7 +274,7 @@ def _osmosis_clip(shape, osmpbf_clip_from, osmpbf_output,
                     This will take a while''')
 
         return subprocess.run(cmd, stdout=subprocess.PIPE,
-                            universal_newlines=True)
+                            text=True)
 
     raise ValueError(f"File {osmpbf_output} already exists. Abort.")
 

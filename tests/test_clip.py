@@ -11,14 +11,21 @@ PARTICULAR PURPOSE.  See the GNU General Public License for more details.
 test clip functions
 """
 
-import unittest
-import tempfile
 import os
-import shapely
+import tempfile
+import unittest
 from pathlib import Path
-from osm_flex.clip import (get_admin1_shapes, get_country_shape, 
-                           _simplify_shapelist, _shapely2poly, _build_osmosis_cmd,
-                           _build_osmconvert_cmd)
+
+import shapely
+
+from osm_flex.clip import (
+    _build_osmconvert_cmd,
+    _build_osmosis_cmd,
+    _shapely2poly,
+    _simplify_shapelist,
+    get_admin1_shapes,
+    get_country_shape,
+)
 from osm_flex.config import OSMCONVERT_PATH
 
 

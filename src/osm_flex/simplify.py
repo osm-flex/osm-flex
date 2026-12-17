@@ -14,6 +14,7 @@ simplification functions
 import geopandas as gpd
 import numpy as np
 
+
 def remove_small_polygons(gdf, min_area):
     """Remove (multi-)polygons of area smaller than min_area
     Points and lines are untouched.

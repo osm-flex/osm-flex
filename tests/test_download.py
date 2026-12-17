@@ -11,16 +11,15 @@ PARTICULAR PURPOSE.  See the GNU General Public License for more details.
 test download functions
 """
 
-import unittest
-import tempfile
 import os
-import shapely
+import tempfile
+import unittest
 from pathlib import Path
+
 from osm_flex.download import (
     _create_gf_download_url,
     get_country_geofabrik,
     get_region_geofabrik,
-    get_planet_file,
 )
 
 

@@ -12,10 +12,11 @@ downloading functions
 """
 
 import logging
-from pathlib import Path
 import urllib.request
+from pathlib import Path
 from urllib.parse import urljoin
-from osm_flex.config import DICT_GEOFABRIK, GEOFABRIK_URL, PLANET_URL, OSM_DATA_DIR
+
+from osm_flex.config import DICT_GEOFABRIK, GEOFABRIK_URL, OSM_DATA_DIR, PLANET_URL
 
 LOGGER = logging.getLogger(__name__)
 
